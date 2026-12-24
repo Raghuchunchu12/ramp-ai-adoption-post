@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>2026 — Year in Review</title>
+  <style>
+    :root {
+      --navy-950: #050c1a;
+      --navy-900: #09152c;
+      --navy-800: #102447;
+      --navy-700: #183463;
+      --gold-500: #f4b41a;
+      --gold-400: #ffca47;
+      --gold-300: #ffe08a;
+      --gold-200: #fff0bd;
+      --text-light: #f8fafc;
+      --text-muted: #cbd5e1;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      min-width: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-snap-type: y proximity;
+      background-color: var(--navy-950);
+      color: var(--text-light);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    body {
+      background:
+        radial-gradient(circle at 85% 12%, rgba(244, 180, 26, 0.16), transparent 42%),
+        radial-gradient(circle at 12% 88%, rgba(24, 52, 99, 0.55), transparent 50%),
+        var(--navy-950);
+      max-width: 100%;
+      width: 100%;
+      overflow-x: clip;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.1);
+      z-index: 50;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--gold-500), var(--gold-300));
+      transition: width 0.2s ease-out;
+    }
+
+    .nav-dots {
+      position: fixed;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 40;
+    }
+
+    .nav-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      border: 2px solid var(--gold-400);
+      background: var(--navy-950);
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+
+    .nav-dot.active {
+      background: var(--gold-400);
+      transform: scale(1.25);
+    }
+
+    main {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: clip;
+    }
+
+    .screen {
+      min-height: 100dvh;
+      width: 100%;
+      max-width: 100%;
+      scroll-snap-align: start;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(24px, 5vw, 56px) clamp(16px, 5vw, 44px);
+      position: relative;
+      border-bottom: 1px solid rgba(244, 180, 26, 0.14);
+      overflow-x: clip;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 760px;
+      background: linear-gradient(160deg, rgba(16, 36, 71, 0.92), rgba(9, 21, 44, 0.96));
+      border: 1.5px solid rgba(244, 180, 26, 0.38);
+      border-radius: 24px;
+      padding: clamp(22px, 5.5vw, 44px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      max-width: 100%;
+      font-size: clamp(0.95rem, 3vw, 1.1rem);
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-400);
+      background: rgba(244, 180, 26, 0.14);
+      border: 1px solid rgba(244, 180, 26, 0.38);
+      padding: 7px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .year-display {
+      max-width: 100%;
+      font-size: clamp(3.5rem, 16vw, 7.5rem);
+      font-weight: 950;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: var(--gold-400);
+      text-shadow: 0 8px 32px rgba(244, 180, 26, 0.25);
+      margin-bottom: 18px;
+      overflow-wrap: break-word;
+    }
+
+    .hero-subtitle {
+      max-width: 100%;
+      font-size: clamp(1.25rem, 4.2vw, 1.85rem);
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text-light);
+      margin-bottom: 28px;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      max-width: 100%;
+      background: linear-gradient(135deg, var(--gold-400), var(--gold-500));
+      color: var(--navy-950);
+      font-weight: 800;
+      font-size: clamp(1.05rem, 3.5vw, 1.2rem);
+      text-decoration: none;
+      padding: 14px 26px;
+      border-radius: 14px;
+      box-shadow: 0 10px 24px rgba(244, 180, 26, 0.3);
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+
+    .moment-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .month-tag {
+      font-size: clamp(1rem, 3.4vw, 1.2rem);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--navy-950);
+      background: var(--gold-400);
+      padding: 7px 14px;
+      border-radius: 10px;
+      line-height: 1.2;
+    }
+
+    .step-counter {
+      font-size: clamp(0.95rem, 3vw, 1.1rem);
+      font-weight: 700;
+      color: var(--gold-300);
+      letter-spacing: 0.06em;
+      line-height: 1.2;
+    }
+
+    .moment-title {
+      max-width: 100%;
+      font-size: clamp(1.9rem, 6.8vw, 3.1rem);
+      font-weight: 900;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--text-light);
+      margin-bottom: 18px;
+    }
+
+    .moment-line {
+      max-width: 100%;
+      font-size: clamp(1.2rem, 4vw, 1.55rem);
+      font-weight: 500;
+      line-height: 1.55;
+      color: var(--gold-200);
+      padding-left: 16px;
+      border-left: 4px solid var(--gold-400);
+    }
+
+    .moment-photo {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      max-height: 36dvh;
+      object-fit: contain;
+      border-radius: 16px;
+      margin-top: 20px;
+    }
+
+    .closing-title {
+      max-width: 100%;
+      font-size: clamp(2rem, 7vw, 3.25rem);
+      font-weight: 900;
+      line-height: 1.18;
+      color: var(--gold-400);
+      margin-bottom: 16px;
+    }
+
+    .closing-message {
+      max-width: 100%;
+      font-size: clamp(1.2rem, 4vw, 1.5rem);
+      line-height: 1.55;
+      color: var(--text-light);
+      margin-bottom: 28px;
+    }
+
+    .top-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      max-width: 100%;
+      color: var(--gold-300);
+      font-weight: 700;
+      font-size: clamp(1.05rem, 3.4vw, 1.15rem);
+      text-decoration: none;
+      border: 1.5px solid rgba(244, 180, 26, 0.5);
+      padding: 12px 20px;
+      border-radius: 12px;
+      background: rgba(244, 180, 26, 0.1);
+    }
+
+    .top-link:hover {
+      background: rgba(244, 180, 26, 0.18);
+    }
+
+    @media (max-width: 520px) {
+      .nav-dots {
+        display: none;
+      }
+
+      .card {
+        border-radius: 20px;
+        padding: 22px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track" aria-hidden="true">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <nav class="nav-dots" aria-label="Section navigation" id="navDots"></nav>
+
+  <main id="storyContainer">
+    <!-- Title Screen -->
+    <section class="screen" id="screen-0" aria-label="2026 Title Screen">
+      <div class="card">
+        <span class="eyebrow">Year in Review</span>
+        <div class="year-display">2026</div>
+        <p class="hero-subtitle">Five moments that defined grit, consistency, and turning points.</p>
+        <a href="#screen-1" class="cta-btn">Start the Story</a>
+      </div>
+    </section>
+
+    <!-- Moment 1 -->
+    <section class="screen" id="screen-1" aria-label="Moment 1: Sankranti Tournament Win">
+      <div class="card">
+        <div class="moment-meta">
+          <span class="month-tag">January</span>
+          <span class="step-counter">01 / 05</span>
+        </div>
+        <h2 class="moment-title">Sankranti Tournament Win</h2>
+        <p class="moment-line">Won the final to claim back-to-back trophies (200 runs, 4 wickets).</p>
+      </div>
+    </section>
+
+    <!-- Moment 2 -->
+    <section class="screen" id="screen-2" aria-label="Moment 2: Office Tournament Runners-up">
+      <div class="card">
+        <div class="moment-meta">
+          <span class="month-tag">February</span>
+          <span class="step-counter">02 / 05</span>
+        </div>
+        <h2 class="moment-title">Office Tournament Runners-up</h2>
+        <p class="moment-line">Consistent all-round performances always pay off for long-term success (5 matches, 350 runs, 7 wickets, Player of the Series).</p>
+      </div>
+    </section>
+
+    <!-- Moment 3 -->
+    <section class="screen" id="screen-3" aria-label="Moment 3: Offer Canceled, Belief Intact">
+      <div class="card">
+        <div class="moment-meta">
+          <span class="month-tag">April</span>
+          <span class="step-counter">03 / 05</span>
+        </div>
+        <h2 class="moment-title">Offer Canceled, Belief Intact</h2>
+        <p class="moment-line">Consistency is important—keep trying until you get it, even when an offer letter gets canceled (1 offer earned).</p>
+      </div>
+    </section>
+
+    <!-- Moment 4 -->
+    <section class="screen" id="screen-4" aria-label="Moment 4: Birthday Proposal">
+      <div class="card">
+        <div class="moment-meta">
+          <span class="month-tag">June 30</span>
+          <span class="step-counter">04 / 05</span>
+        </div>
+        <h2 class="moment-title">Birthday Proposal</h2>
+        <p class="moment-line">Having her propose on my birthday made June 30 special and shifted my year in a great direction (1 proposal on June 30).</p>
+      </div>
+    </section>
+
+    <!-- Moment 5 -->
+    <section class="screen" id="screen-5" aria-label="Moment 5: Comeback Man of the Match">
+      <div class="card">
+        <div class="moment-meta">
+          <span class="month-tag">September</span>
+          <span class="step-counter">05 / 05</span>
+        </div>
+        <h2 class="moment-title">Comeback Man of the Match</h2>
+        <p class="moment-line">Returning to a match after a long break and delivering a standout performance (1 Man of the Match award).</p>
+      </div>
+    </section>
+
+    <!-- Closing Screen -->
+    <section class="screen" id="screen-6" aria-label="Closing Screen">
+      <div class="card">
+        <span class="eyebrow">2026 Wrap</span>
+        <h2 class="closing-title">Thank You for Reading</h2>
+        <p class="closing-message">Thank you for sharing in my 2026 milestones and cheering on every step of the journey.</p>
+        <a href="#screen-0" class="top-link">Back to 2026</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const screens = Array.from(document.querySelectorAll('.screen'));
+    const navDotsContainer = document.getElementById('navDots');
+    const progressFill = document.getElementById('progressFill');
+
+    screens.forEach((screen, index) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'nav-dot' + (index === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', `Go to section ${index + 1}`);
+      dot.addEventListener('click', () => {
+        screen.scrollIntoView({ behavior: 'smooth' });
+      });
+      navDotsContainer.appendChild(dot);
+    });
+
+    const dots = Array.from(document.querySelectorAll('.nav-dot'));
+
+    function updateProgressAndNav() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+      progressFill.style.width = `${pct}%`;
+
+      let activeIndex = 0;
+      let closestDist = Infinity;
+      screens.forEach((screen, idx) => {
+        const rect = screen.getBoundingClientRect();
+        const dist = Math.abs(rect.top);
+        if (dist < closestDist) {
+          closestDist = dist;
+          activeIndex = idx;
+        }
+      });
+
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle('active', idx === activeIndex);
+      });
+    }
+
+    window.addEventListener('scroll', updateProgressAndNav, { passive: true });
+    window.addEventListener('resize', updateProgressAndNav);
+    updateProgressAndNav();
+  </script>
+</body>
+</html>

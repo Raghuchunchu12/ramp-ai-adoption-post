@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ramp AI Adoption — One-Page Data Story</title>
+  <style>
+    :root {
+      --navy: #0f2342;
+      --navy-soft: #eef2f7;
+      --gold: #b8860b;
+      --text: #1c2430;
+      --muted: #526071;
+      --border: #d5dde7;
+      --bg: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    @page {
+      size: letter portrait;
+      margin: 0.48in 0.55in;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #e6ebf1;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 10.2pt;
+      line-height: 1.42;
+    }
+
+    .page {
+      width: 8.5in;
+      min-height: 11in;
+      margin: 24px auto;
+      padding: 0.52in 0.58in;
+      background: var(--bg);
+      box-shadow: 0 12px 32px rgba(15, 35, 66, 0.12);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .kicker {
+      font-size: 8.2pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 17.2pt;
+      line-height: 1.24;
+      color: var(--navy);
+      font-weight: 750;
+      letter-spacing: -0.01em;
+    }
+
+    .rule {
+      height: 3px;
+      background: linear-gradient(90deg, var(--navy) 0%, var(--navy) 28%, var(--gold) 28%, var(--gold) 44%, var(--border) 44%);
+      margin-top: 10px;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .kpi {
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--navy);
+      padding: 8px 10px;
+      background: #fafbfd;
+    }
+
+    .kpi .val {
+      font-size: 13.5pt;
+      font-weight: 750;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+
+    .kpi .lbl {
+      font-size: 8pt;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .chart-card {
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      background: var(--bg);
+    }
+
+    .section-label {
+      font-size: 8.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--navy);
+      margin: 0 0 6px 0;
+    }
+
+    .chart-grid {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 124px 1fr 44px;
+      gap: 7px;
+      align-items: center;
+      font-size: 8.4pt;
+      margin-bottom: 5px;
+    }
+
+    .bar-track {
+      height: 10px;
+      background: var(--navy-soft);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: var(--navy);
+    }
+
+    .bar-fill.accent {
+      background: var(--gold);
+    }
+
+    .size-box {
+      border-left: 1px solid var(--border);
+      padding-left: 14px;
+    }
+
+    .size-item {
+      margin-bottom: 8px;
+    }
+
+    .size-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 8.6pt;
+      margin-bottom: 3px;
+    }
+
+    .caption {
+      margin-top: 8px;
+      font-size: 8.1pt;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 14px;
+    }
+
+    .panel {
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+      background: var(--bg);
+    }
+
+    .panel.accent-panel {
+      background: var(--navy-soft);
+      border-color: #c5d1e0;
+    }
+
+    ul {
+      margin: 4px 0 0 0;
+      padding-left: 16px;
+    }
+
+    li {
+      margin-bottom: 6px;
+      font-size: 9.2pt;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    .footer {
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      font-size: 8pt;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff;
+      }
+      .page {
+        width: auto;
+        min-height: auto;
+        margin: 0;
+        padding: 0;
+        box-shadow: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div class="kicker">Ramp Data Brief · AI Adoption</div>
+      <h1>Paid AI adoption across Ramp businesses climbed from 24.5% (July 2023) to 57.8% (November 2026), broadening across every size tier and sector while leaving a 14.4-point gap between Large (66.9%) and Small (52.5%) firms.</h1>
+      <div class="rule"></div>
+    </header>
+
+    <section class="kpi-strip" aria-label="Key metrics">
+      <div class="kpi">
+        <div class="val">24.5% → 57.8%</div>
+        <div class="lbl">Overall adoption (Jul 2023–Nov 2026)</div>
+      </div>
+      <div class="kpi">
+        <div class="val">14.4 pts</div>
+        <div class="lbl">Large (66.9%) vs. Small (52.5%) gap</div>
+      </div>
+      <div class="kpi">
+        <div class="val">80.9% / 36.2%</div>
+        <div class="lbl">Tech high vs. Accomm. &amp; Food low</div>
+      </div>
+      <div class="kpi">
+        <div class="val">45.6% / 40.6%</div>
+        <div class="lbl">Anthropic vs. OpenAI overlap</div>
+      </div>
+    </section>
+
+    <section class="chart-card" aria-label="Chart">
+      <div class="section-label">Chart</div>
+      <div class="chart-grid">
+        <div>
+          <div class="bar-row"><span>Technology</span><div class="bar-track"><div class="bar-fill" style="width: 80.9%;"></div></div><strong>80.9%</strong></div>
+          <div class="bar-row"><span>Finance</span><div class="bar-track"><div class="bar-fill" style="width: 63%;"></div></div><strong>~63%</strong></div>
+          <div class="bar-row"><span>Manufacturing</span><div class="bar-track"><div class="bar-fill" style="width: 56%;"></div></div><strong>~56%</strong></div>
+          <div class="bar-row"><span>Retail</span><div class="bar-track"><div class="bar-fill" style="width: 52%;"></div></div><strong>~52%</strong></div>
+          <div class="bar-row"><span>Construction</span><div class="bar-track"><div class="bar-fill" style="width: 46%;"></div></div><strong>~46%</strong></div>
+          <div class="bar-row"><span>Health Care</span><div class="bar-track"><div class="bar-fill" style="width: 43%;"></div></div><strong>~43%</strong></div>
+          <div class="bar-row"><span>Accomm. &amp; Food</span><div class="bar-track"><div class="bar-fill accent" style="width: 36.2%;"></div></div><strong>36.2%</strong></div>
+        </div>
+        <div class="size-box">
+          <div class="section-label">Size Spread (Nov 2026)</div>
+          <div class="size-item">
+            <div class="size-head"><span>Large</span><strong>66.9%</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width: 66.9%;"></div></div>
+          </div>
+          <div class="size-item">
+            <div class="size-head"><span>Small</span><strong>52.5%</strong></div>
+            <div class="bar-track"><div class="bar-fill accent" style="width: 52.5%;"></div></div>
+          </div>
+          <div class="size-item">
+            <div class="size-head"><span>Anthropic</span><strong>45.6%</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width: 45.6%;"></div></div>
+          </div>
+          <div class="size-item">
+            <div class="size-head"><span>OpenAI</span><strong>40.6%</strong></div>
+            <div class="bar-track"><div class="bar-fill" style="width: 40.6%;"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="caption">Figure 1: AI adoption by sector (November 2026) and company-size spread (July 2023–November 2026). Source: Ramp AI Index connector feed (July 2023–November 2026; 41 categories; reflects card/bill-pay transactions, not full-ledger ERP or missing vendor feeds such as Google).</div>
+    </section>
+
+    <section class="two-col">
+      <div class="panel">
+        <div class="section-label">Why</div>
+        <ul>
+          <li><strong>Competing explanations:</strong> Stronger model usefulness and workflow integration likely drove broad expansion, while procurement capacity, security reviews, and multi-seat budgets help explain why Large firms still lead Small firms. Meanwhile, vendor overlap (e.g., Anthropic at 45.6% vs. OpenAI at 40.6%) shows buyers hedging rather than locking into a single stack.</li>
+          <li><strong>Evidence checked:</strong> Cross-checking the multi-year baseline against November 2025–November 2026 movement and sector/size slices confirms the rise is not a single-month spike, with Technology leading (80.9%) and non-tech industries like Accommodation &amp; Food Services still far behind (36.2%).</li>
+          <li><strong>Unresolved limits:</strong> Card-based adoption cannot prove causation, separate genuine usage from seat shelfware or bundling, or measure size × industry interactions directly. Feed coverage also differs from the brief’s framing (41 categories vs. 38; missing vendor feeds).</li>
+        </ul>
+      </div>
+
+      <div class="panel accent-panel">
+        <div class="section-label">So What</div>
+        <ul>
+          <li><strong>For buyers and operators:</strong> Benchmark AI budgets against peers in your own sector rather than headline tech averages, and audit active seat utilization and duplicate subscriptions before renewals.</li>
+          <li><strong>For leaders and GTM teams:</strong> Expect continued horizontal adoption outside tech, but plan for longer sales cycles and narrower initial footprints in smaller businesses.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Ramp AI Index Connector (Jul 2023–Nov 2026 · 41 categories)</span>
+      <span>Print / Save as PDF: Ctrl+P (Cmd+P) → Margins: Default / None</span>
+    </footer>
+  </main>
+</body>
+</html>
